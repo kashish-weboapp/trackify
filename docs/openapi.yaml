@@ -1,0 +1,209 @@
+openapi: 3.0.3
+
+info:
+  title: Monitor API
+  version: 1.0.0
+
+paths:
+  /auth/check-details:
+    post:
+      summary: Check email and company availability
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - company_name
+              properties:
+                email:
+                  type: string
+                  format: email
+
+                company_name:
+                  type: string
+
+      responses:
+        "200":
+          description: Email availability checked
+          content:
+            application/json:
+              example:
+                success: Email available
+
+  /auth/register:
+    post:
+      summary: Register new user
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - company_name
+                - email
+                - company_size
+                - phone
+                - password
+                - confirm_password
+
+              properties:
+                name:
+                  type: string
+
+                company_name:
+                  type: string
+
+                email:
+                  type: string
+                  format: email
+
+                company_size:
+                  type: string
+
+                phone:
+                  type: string
+
+                password:
+                  type: string
+
+                confirm_password:
+                  type: string
+
+      responses:
+        "201":
+          description: Registration successful
+          content:
+            application/json:
+              example:
+                success: Registration successful
+                detail:
+                  user: simran@gmail.com
+                  tenant: ssharma
+
+  /auth/login:
+    post:
+      summary: Login user
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+
+                password:
+                  type: string
+
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              example:
+                access: mock-access-token
+                refresh: mock-refresh-token
+                user:
+                  id: 53
+                  email: khushi@gmail.com
+                  first_name: Khushi
+
+  /auth/forgot-password:
+    post:
+      summary: Send OTP to registered email
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+
+              properties:
+                email:
+                  type: string
+                  format: email
+
+      responses:
+        "200":
+          description: OTP sent successfully
+          content:
+            application/json:
+              example:
+                message: OTP sent successfully
+
+  /auth/verify-otp:
+    post:
+      summary: Verify OTP
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - otp
+
+              properties:
+                email:
+                  type: string
+                  format: email
+
+                otp:
+                  type: string
+
+      responses:
+        "200":
+          description: OTP verified successfully
+          content:
+            application/json:
+              example:
+                message: OTP verified successfully
+
+  /auth/reset-password:
+    post:
+      summary: Reset user password
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - new_password
+
+              properties:
+                email:
+                  type: string
+                  format: email
+
+                new_password:
+                  type: string
+                  format: password
+
+      responses:
+        "200":
+          description: Password reset successful
+          content:
+            application/json:
+              example:
+                message: Password reset successfully
