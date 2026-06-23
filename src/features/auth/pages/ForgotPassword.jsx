@@ -13,6 +13,7 @@ import {
 } from "../../../shared/ui/InputFields";
 import Button from "../../../shared/ui/Button";
 import PasswordValidator from "../../../shared/ui/PasswordValidator";
+import { apiErrorHandler } from "@/src/api/api-error-handler";
 
 const ForgotPassword = () => {
   const router = useRouter();
@@ -32,14 +33,6 @@ const ForgotPassword = () => {
 
   const password = watch("new_password", "");
 
-  const showError = (error, fallback) => {
-    toast.error(
-      error?.response?.data?.message ||
-        error?.message ||
-        fallback
-    );
-  };
-
   const handleSendOtp = async () => {
     try {
       const emailValue = getValues("email");
@@ -54,39 +47,30 @@ const ForgotPassword = () => {
 
       setEmail(emailValue);
 
-      toast.success(
-        response?.message ||
-          "OTP sent successfully"
-      );
+      toast.success(response?.message || "OTP sent successfully");
 
       setStep(2);
     } catch (error) {
-      showError(error, "Failed to send OTP");
+      toast.error(apiErrorHandler(error));
     }
   };
 
   const handleVerifyOtp = async () => {
     try {
       if (!otp || otp.length !== 6) {
-        return toast.error(
-          "Please enter a valid OTP"
-        );
+        return toast.error("Please enter a valid OTP");
       }
 
-      const response =
-        await verifyOtpCode({
-          email,
-          otp,
-        });
+      const response = await verifyOtpCode({
+        email,
+        otp,
+      });
 
-      toast.success(
-        response?.message ||
-          "OTP verified successfully"
-      );
+      toast.success(response?.message || "OTP verified successfully");
 
       setStep(3);
     } catch (error) {
-      showError(error, "Invalid OTP");
+      toast.error(apiErrorHandler(error));
     }
   };
 
@@ -94,44 +78,29 @@ const ForgotPassword = () => {
     try {
       const values = getValues();
 
-      if (
-        values.new_password !==
-        values.confirm_password
-      ) {
-        return toast.error(
-          "Passwords do not match"
-        );
+      if (values.new_password !== values.confirm_password) {
+        return toast.error("Passwords do not match");
       }
 
-      const response =
-        await updatePassword({
-          email,
-          new_password:
-            values.new_password,
-        });
+      const response = await updatePassword({
+        email,
+        new_password: values.new_password,
+      });
 
-      toast.success(
-        response?.message ||
-          "Password reset successfully"
-      );
+      toast.success(response?.message || "Password reset successfully");
 
       setTimeout(() => {
         router.push("/login");
       });
     } catch (error) {
-      showError(
-        error,
-        "Failed to reset password"
-      );
+      toast.error(apiErrorHandler(error));
     }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 bg-background">
       <div className="w-full max-w-md rounded-xl border border-border bg-card p-8 shadow-lg">
-        <h1 className="text-3xl font-bold text-center mb-6">
-          Forgot Password
-        </h1>
+        <h1 className="text-3xl font-bold text-center mb-6">Forgot Password</h1>
 
         <div className="space-y-5">
           {step === 1 && (
@@ -143,15 +112,11 @@ const ForgotPassword = () => {
                 register={register}
                 errors={errors}
                 rules={{
-                  required:
-                    "Email is required",
+                  required: "Email is required",
                 }}
               />
 
-              <Button
-                fullWidth
-                onClick={handleSendOtp}
-              >
+              <Button fullWidth onClick={handleSendOtp}>
                 Send OTP
               </Button>
             </>
@@ -165,17 +130,11 @@ const ForgotPassword = () => {
                 </label>
 
                 <div className="flex justify-center">
-                  <OtpInputField
-                    value={otp}
-                    onChange={setOtp}
-                  />
+                  <OtpInputField value={otp} onChange={setOtp} />
                 </div>
               </div>
 
-              <Button
-                fullWidth
-                onClick={handleVerifyOtp}
-              >
+              <Button fullWidth onClick={handleVerifyOtp}>
                 Verify OTP
               </Button>
             </>
@@ -190,11 +149,7 @@ const ForgotPassword = () => {
                 errors={errors}
               />
 
-              {password && (
-                <PasswordValidator
-                  password={password}
-                />
-              )}
+              {password && <PasswordValidator password={password} />}
 
               <PasswordField
                 label="Confirm Password"
@@ -203,12 +158,7 @@ const ForgotPassword = () => {
                 errors={errors}
               />
 
-              <Button
-                fullWidth
-                onClick={
-                  handleResetPassword
-                }
-              >
+              <Button fullWidth onClick={handleResetPassword}>
                 Reset Password
               </Button>
             </>

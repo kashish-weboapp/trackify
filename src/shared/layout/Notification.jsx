@@ -28,7 +28,7 @@ export default function NotificationPanel({
               transition-transform duration-300
             `}
           >
-            <div className="h-14 border-b flex items-center justify-between px-4">
+            <div className="h-12 border-b flex items-center justify-between px-4">
               <h2 className="font-semibold text-lg">
                 Notifications
               </h2>

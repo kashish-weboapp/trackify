@@ -7,6 +7,7 @@ import { useAuth } from "../../../Context/AuthContext";
 import { toast } from "sonner";
 import Button from "../../../shared/ui/Button";
 import { InputField, PasswordField } from "../../../shared/ui/InputFields";
+import { apiErrorHandler } from "@/src/api/api-error-handler";
 
 const Login = () => {
   const router = useRouter();
@@ -21,11 +22,11 @@ const Login = () => {
     try {
       const response = await login(data);
 
-      toast.success("Login Successful");
+      toast.success(response?.message || "Login Successful");
 
       router.push("/");
     } catch (error) {
-      toast.error(error?.message || "Invalid Credentials");
+      toast.error(apiErrorHandler(error));
     }
   };
   return (

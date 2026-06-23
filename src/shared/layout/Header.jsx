@@ -6,7 +6,7 @@ import ProfileDropdown from "./ProfileDropdown";
 
 export default function Header({ setMobileOpen, setNotificationOpen }) {
   return (
-    <header className="h-14 border-b bg-background flex items-center justify-between px-4 md:px-6">
+    <header className="h-12 border-b bg-background flex items-center justify-between px-4 md:px-6">
       <button
         onClick={() => setMobileOpen(true)}
         className="md:hidden p-2 rounded-lg hover:bg-gray-100"

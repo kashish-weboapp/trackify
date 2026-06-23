@@ -8,10 +8,15 @@ import { toast } from "sonner";
 
 import { useAuth } from "../../../Context/AuthContext";
 
-import { InputField, PasswordField ,MuiPhoneInput} from "../../../shared/ui/InputFields";
+import {
+  InputField,
+  PasswordField,
+  MuiPhoneInput,
+} from "../../../shared/ui/InputFields";
 
 import Button from "../../../shared/ui/Button";
 import PasswordValidator from "../../../shared/ui/PasswordValidator";
+import { apiErrorHandler } from "@/src/api/api-error-handler";
 
 const Signup = () => {
   const router = useRouter();
@@ -56,11 +61,11 @@ const Signup = () => {
         company_name: values.company_name,
       });
 
-      toast.success("Details verified");
+      toast.success(response?.message || "Details verified");
 
       setStep(2);
     } catch (error) {
-      toast.error(error?.message || "Validation failed");
+      toast.error(apiErrorHandler(error));
     }
   };
 
@@ -73,11 +78,11 @@ const Signup = () => {
 
       await signup(data);
 
-      toast.success("Registration Successful");
+      toast.success(response?.message || "Registration Successful");
 
       router.push("/login");
     } catch (error) {
-      toast.error(error?.message || "Registration failed");
+      toast.error(apiErrorHandler(error));
     }
   };
 
@@ -134,13 +139,13 @@ const Signup = () => {
                 }}
               />
 
-                <MuiPhoneInput
-                  feildName="Enter Your Phone Number"
-                  className="w-full"
-                  name="phone"
-                  control={control}
-                  errors={errors.phone}
-                />
+              <MuiPhoneInput
+                feildName="Enter Your Phone Number"
+                className="w-full"
+                name="phone"
+                control={control}
+                errors={errors.phone}
+              />
 
               <Button type="button" fullWidth onClick={handleCheckDetails}>
                 Continue
