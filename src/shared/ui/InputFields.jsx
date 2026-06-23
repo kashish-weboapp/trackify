@@ -13,7 +13,7 @@ import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
-} from "@/components/ui/input-otp";
+} from "./input-otp";
 import { Controller } from "react-hook-form";
 import { MuiTelInput } from "mui-tel-input";
 

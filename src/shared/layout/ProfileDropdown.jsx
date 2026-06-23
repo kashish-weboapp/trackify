@@ -36,7 +36,7 @@ export default function ProfileDropdown() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setOpen(!open)}
-        className="w-10 h-10 rounded-full bg-red-800 text-white flex items-center justify-center font-semibold"
+        className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold"
       >
         {user?.first_name?.[0] || "U"}
       </button>

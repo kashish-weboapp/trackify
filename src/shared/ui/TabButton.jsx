@@ -17,7 +17,7 @@ const CustomTabs = ({ tabs, activeTab, onChange }) => {
           {tab}
 
           {activeTab === tab && (
-            <span className="absolute bottom-0 left-0 h-[2px] w-full bg-sky-400" />
+            <span className="absolute bottom-0 left-0 h-[2px] w-full bg-primary" />
           )}
         </button>
       ))}
